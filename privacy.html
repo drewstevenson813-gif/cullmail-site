@@ -18,19 +18,22 @@
 <ul>
 <li>read, compose, send, label and archive email in your Gmail account;</li>
 <li>manage Gmail settings such as filters, so sorting rules can be saved to Gmail;</li>
-<li>read your contacts and profile (name, email address and photo), to show who mail is from.</li>
+<li>see your basic Google profile (name, email address and photo), to show which account is signed in.</li>
 </ul>
 <p>CullMail only uses this access to provide the features you see in the app.</p>
 
 <h2>Where your data is stored</h2>
 <ul>
-<li>Email, contacts and settings are stored on your Mac, in the app's local database.</li>
+<li>Email and settings are stored on your Mac, in the app's local database.</li>
 <li>Google sign-in tokens are stored in the macOS Keychain.</li>
 <li>CullMail has no server. Your data is not uploaded to any CullMail service, because none exists.</li>
 </ul>
 
 <h2>AI features</h2>
-<p>CullMail uses Claude, an AI model provided by Anthropic, for categorising mail, writing short summaries and suggesting replies. To do this, the sender, subject and relevant parts of a message are sent over an encrypted connection to the Anthropic API. Anthropic processes this data to return a result and does not use API data to train its models. AI features can be turned off in Settings, and nothing is sent, deleted or unsubscribed without your click.</p>
+<p>CullMail uses Claude, an AI model provided by Anthropic, for categorising mail, writing short summaries and suggesting replies. When you use a feature that needs them, such as a summary or reply suggestion, the text of the messages in that conversation is sent over an encrypted connection to the Anthropic API. Attachments are never sent. If you load a writing style guide into CullMail, it is sent as guidance with reply requests. Anthropic processes this data to return a result and does not use API data to train its models. AI features can be turned off in Settings, and nothing is sent, deleted or unsubscribed without your click.</p>
+
+<h2>Calendar, Reminders and Contacts on your Mac</h2>
+<p>With your permission, CullMail reads Apple Calendar, Reminders and Contacts on your Mac, to show who mail is from and to help turn mail into events and reminders. It adds an event or reminder only when you click to do so. None of this data is sent to Google or Anthropic.</p>
 
 <h2>Sharing</h2>
 <p>CullMail does not sell, rent or share your data, and does not use it for advertising. Data leaves your Mac only to Google (to run your Gmail account) and to Anthropic (for the AI features described above).</p>
