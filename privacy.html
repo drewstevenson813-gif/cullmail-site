@@ -9,7 +9,7 @@
 <body>
 <main>
 <header><div class="mark" aria-hidden="true">C</div><h1>Privacy policy</h1></header>
-<p class="lede">CullMail for macOS. Last updated 23 December 2026.</p>
+<p class="lede">CullMail for macOS. Last updated 24 December 2026.</p>
 
 <p>CullMail is a personal Gmail client for macOS, developed and used by Drew Stevenson. This policy explains what data CullMail accesses, how it is used and where it is kept.</p>
 
@@ -25,27 +25,43 @@
 <h2>Where your data is stored</h2>
 <ul>
 <li>Email and settings are stored on your Mac, in the app's local database.</li>
-<li>Google sign-in tokens are stored in the macOS Keychain.</li>
+<li>Google sign-in tokens, your Anthropic API key and your Notion token are stored in the macOS Keychain.</li>
+<li>Attachments you open, preview, save or forward are also kept on your Mac as ordinary files until you sign out. Copies made for editing are deleted when CullMail is next opened.</li>
+<li>If you switch on Spotlight search, a copy of each conversation's latest sender (name and address), subject, date and preview line is put in your Mac's own Spotlight index. The preview line is the start of the message, and can be all of a short one. The rest of the text, attachments, drafts, Spam, the bin and mail with a private label are never put there. Switching it off or signing out removes it.</li>
 <li>CullMail has no server. Your data is not uploaded to any CullMail service, because none exists.</li>
 </ul>
 
 <h2>AI features</h2>
-<p>CullMail uses Claude, an AI model provided by Anthropic, for categorising mail, writing short summaries, suggesting replies, and drafting or rewriting email when you ask. When you use a feature that needs them, such as a summary or reply suggestion, the text of the messages in that conversation is sent over an encrypted connection to the Anthropic API. Attachments are never sent. When you ask for a new email or a rewrite, the notes or text you have written are sent too. If you load a writing style guide into CullMail, it is sent as guidance with requests to write a reply, a new email or a rewrite. The guide is sent as you loaded it, including any examples in it. Anthropic processes this data to return a result and does not use API data to train its models. AI features can be turned off in Settings, and nothing is sent, deleted or unsubscribed without your click.</p>
+<p>CullMail uses Claude, an AI model provided by Anthropic, for categorising mail, writing short summaries, suggesting replies, answering questions about your email, and drafting or rewriting email when you ask. What a feature needs is sent over an encrypted connection to the Anthropic API. Anthropic processes this data to return a result and does not use API data to train its models. Attachments are never sent. AI features can be turned off in Settings.</p>
+<p><strong>When mail is sent:</strong> Mail is sent to Anthropic only when you ask for something that uses Claude, unless you turn on "Let Claude work by itself". With that on, summaries and suggested replies run as you open mail. Sorting, short lines about groups of mail and the check for mail that needs a reply run as mail arrives. Claude never sends or deletes email, and never unsubscribes you from anything.</p>
+<p><strong>Summaries, replies and drafts:</strong> For the messages in that conversation, CullMail sends Gmail's reference number, the sender's name and address, the date, the subject and the text. When you ask for a new email or a rewrite, the notes or text you have written are sent too. Your name, or your email address if Google gives no name, is sent with summaries, suggested replies, drafts and the check for mail that needs a reply. If you load a writing style guide into CullMail, it is sent as guidance with requests to write a reply, a new email or a rewrite. The guide is sent as you loaded it, including any examples in it.</p>
+<p><strong>Sorting:</strong> CullMail sends the names of your categories, senders' names and addresses, how much mail they have sent, how often you open it or whether it offers an unsubscribe link, and Gmail's reference number, the date, subject and preview line of some of their emails. Short lines about groups of mail use the same details of up to 30 emails, with the category's name, how many emails and senders there are, and today's date. The check for mail that needs a reply sends the same details of the latest email in a conversation. The first sort of your inbox is sent as a batch, which Anthropic keeps until CullMail has read the answers and deletes it, or for up to 29 days if CullMail cannot.</p>
+<p><strong>Ask Inbox:</strong> This is off unless you turn it on. When you ask a question about your email, CullMail first sends Anthropic your question and today's date, to work out a search. It then sends them again with up to 20 of the emails that search finds, which can come from several conversations: Gmail's reference number, the sender's name and address, the date, the subject and the text, shortened if it is long. If you ask about one open conversation there is no search, and up to 20 of its emails are sent. Conversations with a label you have marked private are left out. Once Ask Inbox is on, pressing Return on a question in the search field asks it.</p>
+<p><strong>Morning briefing:</strong> If you switch on Claude's wording for the morning briefing, and "Let Claude work by itself" is on, CullMail sends Anthropic, once a day for each account, and again when the briefing is remade or your private labels change, today's date and, for up to 15 emails, Gmail's reference number, the sender's name and address, the date, the subject and the preview line. Nothing from your calendar is sent.</p>
+
+<h2>Saving to Notion</h2>
+<p>If you connect Notion, CullMail saves an email there only when you click to save that email. Opening the save window asks Notion about your page or table, and saving to a table may first search it for the email's reference number or link. Saving sends Notion the sender, the recipients (never Bcc), the date, the subject, the text, the names of any attachments, Gmail's reference number if your table has a column for it, and a link to the email in Gmail that contains your own email address. Attachments and pictures are not sent. If the email has a label you have marked private, or CullMail cannot check, it asks you again before saving it.</p>
+
+<h2>Your own AI agents</h2>
+<p>You can let AI agents that you run on your Mac, such as Claude Desktop, read your mail through CullMail. This is off unless you turn it on, and a second switch, also off, lets them archive mail, mark it read or unread, add and remove labels, make new labels, and undo their own changes. They cannot send, delete or unsubscribe. Agents see one account that you choose: senders and how much mail each has sent, subjects, dates, preview lines, the names of your labels, the unsubscribe links or addresses in a sender's mail, and recent changes made in CullMail. Your drafts are shown to them like other mail. They can read the full text only if you turn that on too. Mail in Spam and the bin, and any conversation with a private label, is not shown to them. Whatever an agent reads goes to the company behind it, for example Anthropic for Claude or xAI for Grok, under that company's own terms. While this is on, other programs you run on this Mac could do the same as an agent: read the same mail and, if you allow changes, make them.</p>
+
+<h2>Apple Shortcuts</h2>
+<p>You can let shortcuts use CullMail. This is off unless you turn it on. The subject and sender of the mail a shortcut finds, with a reference to it, are handed to that shortcut, and so are counts of unread mail, your account addresses and the names of your labels. The shortcut can pass them on to other apps or services you have built into it. Mail with a private label is left out unless you switch that on. Shortcuts can archive, snooze or label mail and save drafts. They cannot send or delete mail.</p>
 
 <h2>Calendar, Reminders and Contacts on your Mac</h2>
-<p>With your permission, CullMail reads Apple Calendar, Reminders and Contacts on your Mac, to show who mail is from and to help turn mail into events and reminders. It adds an event or reminder only when you click to do so. None of this data is sent to Google or Anthropic.</p>
+<p>With your permission, CullMail reads Apple Calendar, Reminders and Contacts on your Mac, to show who mail is from, to suggest addresses as you write, to show your coming events in the morning briefing, and to help turn mail into events and reminders. It adds an event or reminder only when you click to do so. None of this data is sent to Anthropic, and none to Google except an address you choose to write to.</p>
 
 <h2>Sharing</h2>
-<p>CullMail does not sell, rent or share your data, and does not use it for advertising. Data leaves your Mac only to Google (to run your Gmail account), to Anthropic (for the AI features described above), and to a sender's own server when you click to unsubscribe from them or choose to load the images in their mail.</p>
+<p>CullMail does not sell, rent or share your data, and does not use it for advertising. Data leaves your Mac only to Google (to run your Gmail account), to Anthropic (for the AI features described above), to Notion (when you click to save an email there), to the company behind an AI agent you have given access to, to wherever a shortcut you run sends it, and to the servers named in an email (the sender's or a mailing company's) when you click to unsubscribe, or when images load because you chose to load them for that email or always for that sender.</p>
 
 <h2>Google API Services User Data Policy</h2>
 <p>CullMail's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Google user data is not used to develop, improve or train generalised AI or machine learning models.</p>
 
 <h2>Removing your data</h2>
-<p>Signing out of CullMail deletes its local copy of your mail and removes your tokens from the Keychain. You can also revoke CullMail's access at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Deleting the app removes all remaining local data.</p>
+<p>Signing out of an account deletes CullMail's local copy of its mail, removes its Google tokens from the Keychain and asks Google to end CullMail's access. Signing out of the last account also removes your Anthropic API key and your Notion token. You can also revoke CullMail's access at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Sign out of every account before you delete the app: putting the app in the bin does not by itself remove its saved mail or its Keychain entries.</p>
 
 <h2>Security</h2>
-<p>All connections to Google and Anthropic use HTTPS. Tokens are held in the Keychain and local data is protected by macOS file protection.</p>
+<p>All connections to Google, Anthropic and Notion use HTTPS. Google and Notion tokens and your Anthropic API key are held in the Keychain. Saved mail, mail waiting to be sent and unsaved drafts are encrypted on your Mac with a key kept in the Keychain.</p>
 
 <h2>Changes and contact</h2>
 <p>Changes to this policy will be posted on this page with a new date. Questions: drew.stevenson813@gmail.com.</p>
